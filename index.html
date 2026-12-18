@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Pariwisata Indonesia Semester I 2026</title>
+  <style>
+    body { font-family: sans-serif; background: #FDF2F8; padding: 20px; }
+    h1   { color: #831843; text-align: center; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+    .card { background: white; border-radius: 12px; padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .sumber { color: #475569; font-size: 13px; margin-top: 24px; line-height: 1.6; }
+    /* Responsive: di layar HP, chart tersusun 1 kolom */
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <!-- Chart.js dari CDN — tidak perlu install apa pun! -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Dashboard Pariwisata Indonesia 2026</h1>
+  <div class="grid">
+    <div class="card">
+      <h3>Kunjungan Wisman per Bulan (Bar)</h3>
+      <canvas id="barChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Tren Okupansi Hotel Bintang (Line)</h3>
+      <canvas id="lineChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Asal Wisman Juni 2026 (Pie)</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+
+  <p class="sumber">
+    Sumber: Badan Pusat Statistik (BPS), Berita Resmi Statistik Perkembangan Pariwisata
+    (rilis Maret–Agustus 2026). Angka kunjungan wisman Januari dihitung dari data
+    kumulatif Januari–Februari 2026 (2,35 juta) dikurangi Februari (1,16 juta).
+    Kategori "Lainnya" pada pie chart = 100% dikurangi Malaysia, Singapura, dan Australia.
+  </p>
+
+  <script>
+    // Data asli dari BPS (Januari–Juni 2026)
+    const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun'];
+    const wisman = [1.19, 1.16, 1.09, 1.25, 1.38, 1.39];          // juta kunjungan
+    const tpk    = [47.53, 44.89, 42.78, 48.83, 50.76, 54.28];    // % hotel bintang
+
+    // 1. BAR CHART
+    new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: { labels: bulan,
+              datasets: [{ label: 'Kunjungan Wisman (juta)',
+                           data: wisman,
+                           backgroundColor: '#EC4899' }] },
+      options: {
+        responsive: true,
+        plugins: { title: { display: true, text: 'Kunjungan Wisatawan Mancanegara Jan–Jun 2026' } }
+      }
+    });
+
+    // 2. LINE CHART
+    new Chart(document.getElementById('lineChart'), {
+      type: 'line',
+      data: { labels: bulan,
+              datasets: [{ label: 'TPK Hotel Bintang (%)',
+                           data: tpk,
+                           borderColor: '#DB2777',
+                           backgroundColor: 'rgba(219, 39, 119, 0.2)',
+                           tension: 0.4, fill: true }] },
+      options: {
+        responsive: true,
+        plugins: { title: { display: true, text: 'Tingkat Penghunian Kamar Hotel Bintang Jan–Jun 2026' } }
+      }
+    });
+
+    // 3. PIE CHART
+    new Chart(document.getElementById('pieChart'), {
+      type: 'pie',
+      data: { labels: ['Malaysia','Singapura','Australia','Lainnya'],
+              datasets: [{ data: [18.66, 12.25, 12.08, 57.01],
+                           backgroundColor:
+                             ['#EC4899','#3B82F6','#22C55E','#F59E0B'] }] },
+      options: {
+        responsive: true,
+        plugins: { title: { display: true, text: 'Persentase Wisman Menurut Paspor, Juni 2026' } }
+      }
+    });
+  </script>
+</body>
+</html>
